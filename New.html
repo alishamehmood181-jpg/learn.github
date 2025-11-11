@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Stationery Inventory Table</title>
+  <style>
+    :root{
+      --bg:#f4f8fb;
+      --card:#ffffff;
+      --accent:#2b6cb0;
+      --muted:#6b7280;
+      --glass: rgba(43,108,176,0.08);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg, var(--bg), #eef5fb 60%);
+      padding:32px;
+      color:#0f172a;
+    }
+    .container{
+      max-width:1000px;
+      margin:0 auto;
+    }
+    header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:16px;
+      margin-bottom:18px;
+    }
+    h1{font-size:20px;margin:0}
+    .controls{
+      display:flex;gap:8px;align-items:center;
+    }
+    input[type="search"]{
+      padding:8px 12px;border-radius:8px;border:1px solid #d1e3f8;background:white;min-width:220px;
+      box-shadow:0 1px 0 rgba(16,24,40,0.02);
+    }
+    select{
+      padding:8px;border-radius:8px;border:1px solid #d1e3f8;background:white
+    }
+    .card{
+      background:var(--card);
+      padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(11,22,48,0.06);
+    }
+    table{
+      width:100%;border-collapse:collapse;margin-top:12px;
+      font-size:14px;
+    }
+    thead th{
+      text-align:left;padding:12px 10px;background:linear-gradient(90deg,var(--glass),transparent);font-weight:600;color:#0b1b33;border-bottom:1px solid #eef4fb;
+    }
+    tbody td{
+      padding:12px 10px;border-bottom:1px solid #f1f6fb;vertical-align:middle
+    }
+    tbody tr:hover{background:linear-gradient(90deg, rgba(43,108,176,0.03), transparent)}
+    .imgcell{
+      font-size:20px;width:48px;text-align:center
+    }
+    .badge{
+      display:inline-block;padding:6px 8px;border-radius:999px;font-size:12px;background:#eef6ff;color:var(--accent);border:1px solid rgba(43,108,176,0.08)
+    }
+    .muted{color:var(--muted);font-size:13px}
+    .actions button{
+      background:transparent;border:1px solid rgba(11,22,48,0.06);padding:6px 8px;border-radius:8px;cursor:pointer
+    }
+    .right{ text-align:right }
+    @media (max-width:720px){
+      thead th:nth-child(3), tbody td:nth-child(3), thead th:nth-child(4), tbody td:nth-child(4){display:none}
+      .controls{flex-direction:column;align-items:stretch}
+      input[type="search"]{width:100%}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Stationery Inventory</h1>
+      </div>
+      <div class="controls">
+        <input id="q" type="search" placeholder="Search items or category...">
+        <select id="filter">
+          <option value="all">All categories</option>
+          <option value="writing">Writing</option>
+          <option value="paper">Paper</option>
+          <option value="office">Office tools</option>
+        </select>
+      </div>
+    </header>
+
+    <div class="card">
+      <table id="stationeryTable">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Item</th>
+            <th>Category</th>
+            <th class="right">Qty</th>
+            <th class="right">Price (PKR)</th>
+            <th>Note</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-name="Ballpoint Pen" data-cat="writing">
+            <td class="imgcell">🖊️</td>
+            <td>Ballpoint Pen</td>
+            <td><span class="badge">Writing</span></td>
+            <td class="right">120</td>
+            <td class="right">20</td>
+            <td class="muted">Smooth ink, blue</td>
+          </tr>
+          <tr data-name="Mechanical Pencil" data-cat="writing">
+            <td class="imgcell">✏️</td>
+            <td>Mechanical Pencil 0.5mm</td>
+            <td><span class="badge">Writing</span></td>
+            <td class="right">60</td>
+            <td class="right">80</td>
+            <td class="muted">Includes 5 leads</td>
+          </tr>
+          <tr data-name="Eraser" data-cat="writing">
+            <td class="imgcell">🧽</td>
+            <td>Eraser (Soft)</td>
+            <td><span class="badge">Writing</span></td>
+            <td class="right">200</td>
+            <td class="right">10</td>
+            <td class="muted">Non-smudge</td>
+          </tr>
+          <tr data-name="Notebook A4" data-cat="paper">
+            <td class="imgcell">📒</td>
+            <td>Notebook A4 (80 pages)</td>
+            <td><span class="badge">Paper</span></td>
+            <td class="right">40</td>
+            <td class="right">150</td>
+            <td class="muted">Ruled</td>
+          </tr>
+          <tr data-name="Sketchbook" data-cat="paper">
+            <td class="imgcell">📓</td>
+            <td>Sketchbook (A5)</td>
+            <td><span class="badge">Paper</span></td>
+            <td class="right">25</td>
+            <td class="right">220</td>
+            <td class="muted">Blank pages</td>
+          </tr>
+          <tr data-name="Highlighter" data-cat="writing">
+            <td class="imgcell">🖍️</td>
+            <td>Highlighter (Yellow)</td>
+            <td><span class="badge">Writing</span></td>
+            <td class="right">75</td>
+            <td class="right">40</td>
+            <td class="muted">Water-based</td>
+          </tr>
+          <tr data-name="Stapler" data-cat="office">
+            <td class="imgcell">📎</td>
+            <td>Stapler (Standard)</td>
+            <td><span class="badge">Office tools</span></td>
+            <td class="right">15</td>
+            <td class="right">350</td>
+            <td class="muted">Includes 1000 staples</td>
+          </tr>
+          <tr data-name="Glue Stick" data-cat="office">
+            <td class="imgcell">🧴</td>
+            <td>Glue Stick 20g</td>
+            <td><span class="badge">Office tools</span></td>
+            <td class="right">90</td>
+            <td class="right">30</td>
+            <td class="muted">Non-toxic</td>
+          </tr>
+          <tr data-name="Scissors" data-cat="office">
+            <td class="imgcell">✂️</td>
+            <td>Scissors (8 inch)</td>
+            <td><span class="badge">Office tools</span></td>
+            <td class="right">22</td>
+            <td class="right">180</td>
+            <td class="muted">Stainless steel</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    // Basic search and filter
+    const q = document.getElementById('q');
+    const filter = document.getElementById('filter');
+    const tbody = document.querySelector('#stationeryTable tbody');
+    function applyFilter(){
+      const query = q.value.trim().toLowerCase();
+      const cat = filter.value;
+      [...tbody.rows].forEach((row, i)=>{
+        const name = row.dataset.name.toLowerCase();
+        const category = row.dataset.cat.toLowerCase();
+        const matchesQuery = !query || name.includes(query) || category.includes(query);
+        const matchesCat = cat === 'all' || category === cat;
+        row.style.display = (matchesQuery && matchesCat) ? '' : 'none';
+      });
+    }
+    q.addEventListener('input', applyFilter);
+    filter.addEventListener('change', applyFilter);
+
+    // keyboard shortcut: / focuses search
+    document.addEventListener('keydown', e=>{
+      if(e.key === '/'){
+        e.preventDefault(); q.focus();
+      }
+    });
+  </script>
+</body>
+</html>
